@@ -146,15 +146,32 @@ export default function Home() {
   };
 
   const loadAllPredictions = async () => {
+  let all: AllPrediction[] = [];
+  let from = 0;
+  const pageSize = 1000;
+
+  while (true) {
     const { data, error } = await supabase
       .from("predictions")
       .select("match_id, player_name, home_score, away_score")
-      .order("player_name");
+      .order("player_name")
+      .range(from, from + pageSize - 1);
 
-    if (error) console.error(error);
-    else setAllPredictions(data || []);
-  };
+    if (error) {
+      console.error(error);
+      break;
+    }
 
+    if (!data || data.length === 0) break;
+
+    all = all.concat(data);
+    from += pageSize;
+
+    if (data.length < pageSize) break;
+  }
+
+  setAllPredictions(all);
+};
   const loadLeagueTable = async () => {
     setLoadingLeague(true);
     try {
@@ -357,7 +374,8 @@ export default function Home() {
   const finishedMatches = matches.filter(
     (m) => m.home_score != null && m.away_score != null
   );
-
+  
+  
   const playerStats: Record<
     string,
     { points: number; exact: number; correct: number; total: number }
