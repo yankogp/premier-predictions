@@ -353,58 +353,59 @@ export default function Home() {
     });
   };
 
-  const calculateStandings = (): Standing[] => {
-    const finishedMatches = matches.filter(
-      (m) => m.home_score !== null && m.away_score !== null
-    );
+   const calculateStandings = (): Standing[] => {
+  const finishedMatches = matches.filter(
+    (m) => m.home_score != null && m.away_score != null
+  );
 
-    const playerStats: Record<
-      string,
-      { points: number; exact: number; correct: number; total: number }
-    > = {};
+  const playerStats: Record<
+    string,
+    { points: number; exact: number; correct: number; total: number }
+  > = {};
 
-    allPredictions.forEach((pred) => {
-      const match = finishedMatches.find((m) => m.id === pred.match_id);
-      if (!match) return;
+  allPredictions.forEach((pred) => {
+    const match = finishedMatches.find((m) => m.id === pred.match_id);
+    if (!match) return;
 
-      if (!playerStats[pred.player_name]) {
-        playerStats[pred.player_name] = {
-          points: 0,
-          exact: 0,
-          correct: 0,
-          total: 0,
-        };
-      }
+    if (!playerStats[pred.player_name]) {
+      playerStats[pred.player_name] = {
+        points: 0,
+        exact: 0,
+        correct: 0,
+        total: 0,
+      };
+    }
 
-      const stats = playerStats[pred.player_name];
-      stats.total += 1;
+    const stats = playerStats[pred.player_name];
+    stats.total += 1;
 
-      const actualHome = match.home_score!;
-      const actualAway = match.away_score!;
-      const predHome = pred.home_score;
-      const predAway = pred.away_score;
+    const actualHome = Number(match.home_score);
+    const actualAway = Number(match.away_score);
+    const predHome = Number(pred.home_score);
+    const predAway = Number(pred.away_score);
 
-      if (predHome === actualHome && predAway === actualAway) {
-        stats.points += 5;
-        stats.exact += 1;
-        return;
-      }
+    if (predHome === actualHome && predAway === actualAway) {
+      stats.points += 5;
+      stats.exact += 1;
+      return;
+    }
 
-      const actualResult =
-        actualHome > actualAway ? "H" : actualHome < actualAway ? "A" : "D";
-      const predResult =
-        predHome > predAway ? "H" : predHome < predAway ? "A" : "D";
+    const actualResult =
+      actualHome > actualAway ? "H" : actualHome < actualAway ? "A" : "D";
+    const predResult =
+      predHome > predAway ? "H" : predHome < predAway ? "A" : "D";
 
-      if (actualResult === predResult) {
-        stats.points += 3;
-        stats.correct += 1;
-      }
-    });
+    if (actualResult === predResult) {
+      stats.points += 3;
+      stats.correct += 1;
+    }
+  });
 
-    return Object.entries(playerStats)
-      .map(([player_name, stats]) => ({ player_name, ...stats }))
-      .sort((a, b) => b.points - a.points || b.exact - a.exact);
-  };
+  return Object.entries(playerStats)
+    .map(([player_name, stats]) => ({ player_name, ...stats }))
+    .sort((a, b) => b.points - a.points || b.exact - a.exact);
+};
+
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
