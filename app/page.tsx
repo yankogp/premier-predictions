@@ -947,7 +947,7 @@ export default function Home() {
                     )}
                     <span className="font-medium text-gray-900">{m.home_team}</span>
                   </div>
-                  <div className="font-bold px-4">
+                  <div className="font-bold px-4 text-gray-900">
                     {m.home_score} – {m.away_score}
                   </div>
                   <div className="flex items-center gap-2 flex-1 justify-end">
