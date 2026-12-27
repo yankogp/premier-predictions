@@ -622,7 +622,7 @@ export default function Home() {
             <span className="text-sm text-gray-700">{playerName}</span>
             <button
               onClick={handleLogout}
-              className="text-sm bg-gray-200 hover:bg-gray-300 px-3 py-1.5 rounded-lg"
+              className="text-sm bg-gray-200 hover:bg-gray-300 px-3 py-1.5 rounded-lg text-gray-900 font-medium"
             >
               Изход
             </button>
@@ -815,7 +815,7 @@ export default function Home() {
 
         {view === "standings" && (
           <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
-            <h2 className="text-2xl font-bold text-center mb-2">Класиране</h2>
+            <h2 className="text-2xl font-bold text-center mb-2 text-gray-900">Класиране</h2>
             <p className="text-center text-sm text-gray-700 mb-4">
               5 т. за точен резултат • 3 т. за правилен изход
             </p>
@@ -884,7 +884,7 @@ export default function Home() {
 
         {view === "league" && (
   <div>
-    <h2 className="text-2xl font-bold text-center mb-6">Premier League</h2>
+    <h2 className="text-2xl font-bold text-center mb-6 text-gray-900">Premier League</h2>
     {loadingLeague ? (
       <p className="text-center text-gray-700">Зареждане...</p>
     ) : (
@@ -927,7 +927,7 @@ export default function Home() {
       </div>
     )}
 
-    <h3 className="text-xl font-bold mt-10 mb-4">Резултати по кръгове</h3>
+    <h3 className="text-xl font-bold mt-10 mb-4 text-gray-900">Резултати по кръгове</h3>
     {Array.from(new Set(finishedMatches.map((m) => m.round)))
       .sort((a, b) => b - a)
       .map((round) => (
@@ -945,13 +945,13 @@ export default function Home() {
                     {m.home_crest && (
                       <img src={m.home_crest} alt="" className="w-6 h-6 object-contain" />
                     )}
-                    <span className="font-medium">{m.home_team}</span>
+                    <span className="font-medium text-gray-900">{m.home_team}</span>
                   </div>
                   <div className="font-bold px-4">
                     {m.home_score} – {m.away_score}
                   </div>
                   <div className="flex items-center gap-2 flex-1 justify-end">
-                    <span className="font-medium">{m.away_team}</span>
+                    <span className="font-medium text-gray-900">{m.away_team}</span>
                     {m.away_crest && (
                       <img src={m.away_crest} alt="" className="w-6 h-6 object-contain" />
                     )}
