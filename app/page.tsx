@@ -886,12 +886,12 @@ export default function Home() {
   <div>
     <h2 className="text-2xl font-bold text-center mb-6">Premier League</h2>
     {loadingLeague ? (
-      <p className="text-center text-gray-500">Зареждане...</p>
+      <p className="text-center text-gray-700">Зареждане...</p>
     ) : (
       <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-gray-500 text-xs uppercase">
+            <thead className="bg-gray-50 text-gray-700 text-xs uppercase">
               <tr>
                 <th className="px-3 py-3 text-left">#</th>
                 <th className="px-3 py-3 text-left">Отбор</th>
@@ -906,7 +906,7 @@ export default function Home() {
             <tbody>
               {leagueTable.map((row) => (
                 <tr key={row.position} className="border-t">
-                  <td className="px-3 py-3 text-gray-500">{row.position}</td>
+                  <td className="px-3 py-3 text-gray-700">{row.position}</td>
                   <td className="px-3 py-3 font-medium text-gray-900 flex items-center gap-2">
                     {row.crest && (
                       <img src={row.crest} alt="" className="w-6 h-6 object-contain" />
