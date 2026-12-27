@@ -616,7 +616,7 @@ export default function Home() {
             <h1 className="text-3xl font-bold text-gray-900">
               Premier League Predictions
             </h1>
-            <p className="text-gray-500 text-sm">Сезон 2026/27</p>
+            <p className="text-gray-700 text-sm">Сезон 2026/27</p>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-700">{playerName}</span>
@@ -629,38 +629,38 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="flex justify-center gap-2 mb-8">
-          <button
-            onClick={() => setView("matches")}
-            className={`px-5 py-2 rounded-xl text-sm font-medium ${
-              view === "matches"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700 border border-gray-200"
-            }`}
-          >
-            Мачове
-          </button>
-          <button
-            onClick={() => setView("standings")}
-            className={`px-5 py-2 rounded-xl text-sm font-medium ${
-              view === "standings"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700 border border-gray-200"
-            }`}
-          >
-            Класиране
-          </button>
-          <button
-            onClick={() => setView("league")}
-            className={`px-5 py-2 rounded-xl text-sm font-medium ${
-              view === "league"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700 border border-gray-200"
-            }`}
-          >
-            Висша лига
-          </button>
-        </div>
+        <div className="flex justify-center gap-2 mb-8 bg-blue-600 p-1 rounded-2xl">
+  <button
+    onClick={() => setView("matches")}
+    className={`px-5 py-2 rounded-xl text-sm font-medium transition ${
+      view === "matches"
+        ? "bg-white text-blue-700"
+        : "text-white hover:bg-blue-500"
+    }`}
+  >
+    Мачове
+  </button>
+  <button
+    onClick={() => setView("standings")}
+    className={`px-5 py-2 rounded-xl text-sm font-medium transition ${
+      view === "standings"
+        ? "bg-white text-blue-700"
+        : "text-white hover:bg-blue-500"
+    }`}
+  >
+    Класиране
+  </button>
+  <button
+    onClick={() => setView("league")}
+    className={`px-5 py-2 rounded-xl text-sm font-medium transition ${
+      view === "league"
+        ? "bg-white text-blue-700"
+        : "text-white hover:bg-blue-500"
+    }`}
+  >
+    Висша лигa-резултати и класиране
+  </button>
+</div>
 
         {view === "matches" && (
           <>
@@ -681,7 +681,7 @@ export default function Home() {
             </div>
 
             {loadingMatches ? (
-              <p className="text-center text-gray-500">Зареждане на мачове...</p>
+              <p className="text-center text-gray-700">Зареждане на мачове...</p>
             ) : (
               <div className="space-y-10">
                 {rounds.map((round) => (
@@ -766,7 +766,7 @@ export default function Home() {
                               </div>
                             </div>
 
-                            <div className="text-center text-xs text-gray-500 mt-2">
+                            <div className="text-center text-xs text-gray-700 mt-2">
                               {formatDate(match.match_date)} • {match.match_time}
                             </div>
 
@@ -789,7 +789,7 @@ export default function Home() {
 
                             {matchPreds.length > 0 && (
                               <div className="mt-5 pt-4 border-t border-gray-100">
-                                <p className="text-xs text-gray-500 mb-2 text-center">
+                                <p className="text-xs text-gray-700 mb-2 text-center">
                                   Прогнози на играчите
                                 </p>
                                 <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
@@ -816,7 +816,7 @@ export default function Home() {
         {view === "standings" && (
           <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
             <h2 className="text-2xl font-bold text-center mb-2">Класиране</h2>
-            <p className="text-center text-sm text-gray-500 mb-4">
+            <p className="text-center text-sm text-gray-700 mb-4">
               5 т. за точен резултат • 3 т. за правилен изход
             </p>
 
@@ -862,7 +862,7 @@ export default function Home() {
                 <tbody>
                   {standings.map((s, i) => (
                     <tr key={s.player_name} className="border-b last:border-0">
-                      <td className="py-3 text-gray-500">{i + 1}</td>
+                      <td className="py-3 text-gray-700">{i + 1}</td>
                       <td className="py-3 font-medium text-gray-900">
                         {s.player_name}
                         {s.player_name === playerName && (
@@ -883,108 +883,86 @@ export default function Home() {
         )}
 
         {view === "league" && (
-          <div>
-            <h2 className="text-2xl font-bold text-center mb-6">
-              Premier League
-            </h2>
-            {loadingLeague ? (
-              <p className="text-center text-gray-500">Зареждане...</p>
-            ) : (
-              <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead className="bg-gray-50 text-gray-500 text-xs uppercase">
-                      <tr>
-                        <th className="px-3 py-3 text-left">#</th>
-                        <th className="px-3 py-3 text-left">Отбор</th>
-                        <th className="px-2 py-3 text-center">И</th>
-                        <th className="px-2 py-3 text-center">П</th>
-                        <th className="px-2 py-3 text-center">Р</th>
-                        <th className="px-2 py-3 text-center">З</th>
-                        <th className="px-2 py-3 text-center">ГР</th>
-                        <th className="px-3 py-3 text-center">Т</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {leagueTable.map((row) => (
-                        <tr key={row.position} className="border-t">
-                          <td className="px-3 py-3 text-gray-500">
-                            {row.position}
-                          </td>
-                          <td className="px-3 py-3 font-medium text-gray-900 flex items-center gap-2">
-                            {row.crest && (
-                              <img
-                                src={row.crest}
-                                alt=""
-                                className="w-6 h-6 object-contain"
-                              />
-                            )}
-                            {row.team}
-                          </td>
-                          <td className="px-2 py-3 text-center text-gray-900">
-                            {row.played}
-                          </td>
-                          <td className="px-2 py-3 text-center text-gray-900">
-                            {row.won}
-                          </td>
-                          <td className="px-2 py-3 text-center text-gray-900">
-                            {row.draw}
-                          </td>
-                          <td className="px-2 py-3 text-center text-gray-900">
-                            {row.lost}
-                          </td>
-                          <td className="px-2 py-3 text-center text-gray-900">
-                            {row.gd}
-                          </td>
-                          <td className="px-3 py-3 text-center font-bold text-gray-900">
-                            {row.points}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
+  <div>
+    <h2 className="text-2xl font-bold text-center mb-6">Premier League</h2>
+    {loadingLeague ? (
+      <p className="text-center text-gray-500">Зареждане...</p>
+    ) : (
+      <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 text-gray-500 text-xs uppercase">
+              <tr>
+                <th className="px-3 py-3 text-left">#</th>
+                <th className="px-3 py-3 text-left">Отбор</th>
+                <th className="px-2 py-3 text-center">И</th>
+                <th className="px-2 py-3 text-center">П</th>
+                <th className="px-2 py-3 text-center">Р</th>
+                <th className="px-2 py-3 text-center">З</th>
+                <th className="px-2 py-3 text-center">ГР</th>
+                <th className="px-3 py-3 text-center">Т</th>
+              </tr>
+            </thead>
+            <tbody>
+              {leagueTable.map((row) => (
+                <tr key={row.position} className="border-t">
+                  <td className="px-3 py-3 text-gray-500">{row.position}</td>
+                  <td className="px-3 py-3 font-medium text-gray-900 flex items-center gap-2">
+                    {row.crest && (
+                      <img src={row.crest} alt="" className="w-6 h-6 object-contain" />
+                    )}
+                    {row.team}
+                  </td>
+                  <td className="px-2 py-3 text-center text-gray-900">{row.played}</td>
+                  <td className="px-2 py-3 text-center text-gray-900">{row.won}</td>
+                  <td className="px-2 py-3 text-center text-gray-900">{row.draw}</td>
+                  <td className="px-2 py-3 text-center text-gray-900">{row.lost}</td>
+                  <td className="px-2 py-3 text-center text-gray-900">{row.gd}</td>
+                  <td className="px-3 py-3 text-center font-bold text-gray-900">{row.points}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
 
-            <h3 className="text-xl font-bold mt-10 mb-4">Резултати</h3>
-            <div className="space-y-3">
-              {finishedMatches
-                .slice()
-                .reverse()
-                .map((m) => (
-                  <div
-                    key={m.id}
-                    className="bg-white rounded-2xl p-4 flex items-center justify-between text-sm"
-                  >
-                    <div className="flex items-center gap-2 flex-1">
-                      {m.home_crest && (
-                        <img
-                          src={m.home_crest}
-                          alt=""
-                          className="w-6 h-6 object-contain"
-                        />
-                      )}
-                      <span className="font-medium">{m.home_team}</span>
-                    </div>
-                    <div className="font-bold px-4">
-                      {m.home_score} – {m.away_score}
-                    </div>
-                    <div className="flex items-center gap-2 flex-1 justify-end">
-                      <span className="font-medium">{m.away_team}</span>
-                      {m.away_crest && (
-                        <img
-                          src={m.away_crest}
-                          alt=""
-                          className="w-6 h-6 object-contain"
-                        />
-                      )}
-                    </div>
+    <h3 className="text-xl font-bold mt-10 mb-4">Резултати по кръгове</h3>
+    {Array.from(new Set(finishedMatches.map((m) => m.round)))
+      .sort((a, b) => b - a)
+      .map((round) => (
+        <div key={round} className="mb-8">
+          <h4 className="text-lg font-semibold text-gray-800 mb-3">Кръг {round}</h4>
+          <div className="space-y-3">
+            {finishedMatches
+              .filter((m) => m.round === round)
+              .map((m) => (
+                <div
+                  key={m.id}
+                  className="bg-white rounded-2xl p-4 flex items-center justify-between text-sm"
+                >
+                  <div className="flex items-center gap-2 flex-1">
+                    {m.home_crest && (
+                      <img src={m.home_crest} alt="" className="w-6 h-6 object-contain" />
+                    )}
+                    <span className="font-medium">{m.home_team}</span>
                   </div>
-                ))}
-            </div>
+                  <div className="font-bold px-4">
+                    {m.home_score} – {m.away_score}
+                  </div>
+                  <div className="flex items-center gap-2 flex-1 justify-end">
+                    <span className="font-medium">{m.away_team}</span>
+                    {m.away_crest && (
+                      <img src={m.away_crest} alt="" className="w-6 h-6 object-contain" />
+                    )}
+                  </div>
+                </div>
+              ))}
           </div>
-        )}
+        </div>
+      ))}
+  </div>
+)}
       </div>
     </div>
   );
