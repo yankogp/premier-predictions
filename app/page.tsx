@@ -658,7 +658,7 @@ export default function Home() {
         : "text-white hover:bg-blue-500"
     }`}
   >
-    Висша лигa-резултати и класиране
+    Таблица 
   </button>
 </div>
 
